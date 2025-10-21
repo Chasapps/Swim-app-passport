@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Harbour Pools — Summer Quest Passport</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="title-wrap">
+      <h1>Harbour Pools</h1>
+      <div id="progress" class="progress">0 / 0</div>
+    </div>
+    <nav class="actions">
+      <button id="btnPassport" class="pill">Passport</button>
+      <button id="btnReset" class="pill ghost" title="Clear all ticks">Reset</button>
+    </nav>
+  </header>
+
+  <main>
+    <aside class="list-panel">
+      <div class="nav-buttons">
+        <button id="btnUp" title="Previous">▲</button>
+        <button id="btnDown" title="Next">▼</button>
+      </div>
+      <ul id="poolList" class="pool-list" tabindex="0" aria-label="Pools"></ul>
+    </aside>
+
+    <section class="map-panel">
+      <div id="map"></div>
+      <div id="details" class="details">
+        <div id="poolName" class="pool-name">—</div>
+        <div class="row">
+          <button id="btnVisited" class="visited-btn">✓ Mark visited</button>
+          <span id="visitMeta" class="visit-meta"></span>
+        </div>
+        <div id="attribution" class="attribution">
+          Data source: <a href="#" id="srcLink" target="_blank" rel="noopener">source</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Passport drawer -->
+  <section id="passport" class="passport hidden" aria-hidden="true">
+    <div class="passport-inner">
+      <div class="passport-head">
+        <h2>Summer Quest Passport</h2>
+        <button id="btnClosePassport" aria-label="Close">✕</button>
+      </div>
+      <div id="stampGrid" class="stamp-grid" aria-live="polite"></div>
+      <div class="passport-foot">
+        <small>Your stamps are saved on this device.</small>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="script.js"></script>
+</body>
+</html>

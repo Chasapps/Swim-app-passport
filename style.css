@@ -1,0 +1,55 @@
+*{box-sizing:border-box}
+:root{
+  --ink:#111; --muted:#666; --faint:#e6e6ee; --bg:#f7f7fb; --white:#fff;
+  --brand:#0b6bff; --stamp:#c62828;
+}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:10px 16px;border-bottom:1px solid var(--faint);background:var(--white);position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{margin:0;font-size:18px;letter-spacing:.3px}
+.title-wrap{display:flex;align-items:center;gap:10px}
+.progress{font-size:12px;color:var(--muted);padding:2px 8px;border:1px solid var(--faint);border-radius:999px;background:#fafafa}
+.actions{display:flex;gap:8px}
+.pill{border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:999px;padding:8px 12px;cursor:pointer}
+.pill.ghost{background:#fff;color:var(--brand)}
+
+main{display:flex;min-height:calc(100vh - 60px)}
+.list-panel{width:320px;max-width:44vw;border-right:1px solid var(--faint);background:#fff;display:flex;flex-direction:column}
+.nav-buttons{display:flex;gap:8px;padding:10px;border-bottom:1px solid #eee}
+.nav-buttons button{flex:1;padding:8px 0;border:1px solid #ddd;background:#fafafa;border-radius:6px;cursor:pointer;font-size:16px}
+.nav-buttons button:active{transform:translateY(1px)}
+.pool-list{list-style:none;margin:0;padding:0;overflow:auto;height:100%}
+.pool-item{padding:10px 12px;border-bottom:1px solid #f0f0f6;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.pool-item:hover,.pool-item.active{background:#eef6ff}
+.pool-item .name{font-weight:600}
+.pool-item .sub{font-size:12px;color:var(--muted)}
+.badge{font-size:12px;border:1px dashed #bdbdbd;border-radius:12px;padding:2px 8px}
+.badge.visited{border-color:#2e7d32;color:#2e7d32}
+
+.map-panel{flex:1;position:relative;background:#e9eef4}
+#map{position:absolute;inset:0}
+.details{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px;background:rgba(255,255,255,.95);padding:10px 12px;border-radius:10px;border:1px solid var(--faint);max-width:min(50ch, 80vw)}
+.pool-name{font-weight:700}
+.row{display:flex;align-items:center;gap:8px}
+.visited-btn{cursor:pointer;border:1px solid #2e7d32;background:#e8f5e9;color:#2e7d32;border-radius:8px;padding:6px 10px}
+.visit-meta{color:var(--muted);font-size:12px}
+.attribution{font-size:12px;color:var(--muted)}
+.attribution a{color:inherit;text-decoration:underline}
+
+.passport{position:fixed;inset:0;background:rgba(0,0,0,.35);backdrop-filter:saturate(110%) blur(2px);display:flex;align-items:center;justify-content:center;padding:16px}
+.passport.hidden{display:none}
+.passport-inner{width:min(1000px, 96vw);max-height:90vh;background:#fff;border-radius:14px;border:1px solid var(--faint);display:flex;flex-direction:column}
+.passport-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--faint)}
+.passport-head h2{margin:0;font-size:18px}
+.passport-head button{border:1px solid #ddd;background:#fafafa;border-radius:8px;padding:6px 10px;cursor:pointer}
+.stamp-grid{padding:12px;display:grid;grid-template-columns:repeat(auto-fill, minmax(220px,1fr));gap:12px;overflow:auto}
+.stamp-card{position:relative;background:#fffbe9;border:1px solid #eadcb8;border-radius:10px;padding:14px;min-height:150px;display:flex;align-items:center;justify-content:center}
+.stamp-card .label{position:absolute;top:8px;left:10px;font-size:12px;color:#7a6c3a}
+.stamp{display:inline-block;border:3px solid var(--stamp);border-radius:100px;padding:16px 18px;font-weight:800;text-transform:uppercase;opacity:.9;transform:rotate(-8deg);mix-blend-mode:multiply;filter:drop-shadow(0 1px 0 rgba(0,0,0,.1));}
+.stamp .small{display:block;font-size:10px;font-weight:700;letter-spacing:1px}
+.stamp .big{display:block;font-size:14px;letter-spacing:2px}
+.stamp.faded{opacity:.25;border-style:dashed}
+.passport-foot{padding:10px 16px;border-top:1px solid var(--faint);color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+
+@media (max-width: 720px){
+  .list-panel{width: 48vw}
+}
